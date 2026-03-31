@@ -1,46 +1,755 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio | Your Name here</title>
 
-    <!-- ! Apply fonts imported from Google Fonts -->
-    <!-- Insert code here -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Your Name here</title>
 
-    <!-- ! Internat styes -->
-    <style>
-        /* insert styles here */
-    </style>
-  </head>
+  <!-- ! Apply fonts imported from Google Fonts -->
+  <!-- Documentation: https://developers.google.com/fonts/docs/getting_started -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    rel="stylesheet" />
 
-  <body>
-    <!-- ! Start of nav (Main Navigation) -->
-        <!-- Insert HTML syntax here -->
-    <!-- ! End of nav (Main Navigation) -->
+  <!-- ! Internal styles -->
+  <style>
+    /* CSS Variables for easy theme adjustments */
+    :root {
+      --primary-color: #1a1a1a;
+      --secondary-color: #6c757d;
+      --accent-color: #4caaaf;
+      /* A touch of green for accents */
+      --light-bg-color: #f8f9fa;
+      --white: #ffffff;
+      --bkgnd: #fff;
+      --border-radius: 0.5rem;
+      /* Converted from 8px */
+      --transition-speed: 0.3s;
+      /* Optional: Set base font size for easier rem calculations (e.g., 62.5% = 10px) */
+      font-size: 100%;
+      /* Default 16px. 1rem = 16px */
+      --project-image-text: rgba(255, 255, 255, 0.50);
+    }
 
-    <!-- ! Start of Landing section -->
-        <!-- Insert HTML syntax here -->
-    <!-- ! End of Landing section -->
+    /* Reset page styles (margins and padding) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- ! Start of About Me section -->
-        <!-- Insert HTML syntax here -->
-    <!-- ! End of About Me section -->
+    body {
+      font-family:
+        "Lato", sans-serif;
+      /* fallback font is the browser's system font */
+      line-height: 1.6rem;
+      background-color: var(--bkgnd);
+      /* targets element's background */
+      color: var(--primary-color);
+      /* targets font's color */
+      scroll-behavior: smooth;
+    }
 
-    <!-- ! Start of Experience section -->
-        <!-- Insert HTML syntax here -->
-    <!-- ! End of Experience section -->
+    /* Reusable components */
+    .section-padding {
+      padding: 5rem 1.25rem;
+      /* top & bottom, left and right  */
+      max-width: 75rem;
+      /* max. stretch across screen: 75rem = 1200px  */
+      margin: 0 auto;
+      /* centers the content */
+    }
 
-    <!-- ! Start of Projects section -->
-        <!-- Insert HTML syntax here -->
-    <!-- ! End of Projects section -->
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3.75rem;
+      color: var(--primary-color);
+    }
 
-    <!-- ! Start of Contact section -->
-        <!-- Insert HTML syntax here -->
-    <!-- ! End of Contact section -->
+    /* --- Navigation --- */
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.9375rem 1.25rem;
+      /* 15px (top,bottom) 20px (left,right) */
+      background-color: var(--white);
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
 
-    <!-- ! Start of Footer -->
-        <!-- Insert HTML syntax here -->
-    <!-- ! End of Footer -->
-  </body>
+    nav a {
+      margin: 0 0.9375rem;
+      text-decoration: none;
+      color: var(--primary-color);
+      font-weight: 600;
+      transition: color var(--transition-speed);
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* 1. Landing section */
+    #landing {
+      min-height: 80dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-color: var(--light-bg-color);
+      border-radius: 0 0 2rem 2rem;
+      /* tl:0, tr:0, br: 2rem, bl: 2rem */
+    }
+
+    .landing-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 2.5rem;
+    }
+
+    .profile-pic-large {
+      width: 9.375rem;
+      height: 9.375rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 0.25rem solid var(--secondary-color);
+    }
+
+    .landing-content h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+    }
+
+    .landing-content p {
+      font-size: 1.2rem;
+      color: var(--secondary-color);
+      margin-bottom: 1.25rem;
+    }
+
+    .landing-content p:first-of-type {
+      font-size: 1.5rem;
+    }
+
+    .landing-content p:last-of-type {
+      font-size: 1rem;
+    }
+
+    .cta-group a {
+      display: inline-block;
+      padding: 0.625rem 1.5625rem;
+      margin: 0.625rem;
+      text-decoration: none;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: all var(--transition-speed);
+      border: 0.125rem solid var(--primary-color);
+    }
+
+    .cta-group a:first-child {
+      /* target 1st child of <a> tag in cta-group */
+      background-color: var(--white);
+      color: var(--primary-color);
+    }
+
+    .cta-group a:first-child:hover {
+      /* hover effect for 1st child of <a> tag in cta-group */
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    .cta-group a:last-child {
+      /* target last child of <a> tag in cta group */
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    .cta-group a:last-child:hover {
+      /* target last child of <a> tag in cta group */
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: var(--white);
+      box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+    }
+
+    /* 2. About Section */
+    #about {
+      background-color: var(--white);
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .about-image {
+      flex: 1;
+    }
+
+    .about-image img {
+      background: #000;
+      width: 100%;
+      max-width: 18.75rem;
+      border-radius: var(--border-radius);
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .about-text h3 {
+      font-size: 1.2rem;
+      font-weight: light;
+      font-style: italic;
+      margin-bottom: 0.9375rem;
+    }
+
+    .info-card-container {
+      display: flex;
+      gap: 1.25rem;
+      margin: 1.5625rem 0;
+    }
+
+    .info-card {
+      flex: 1;
+      padding: 1.25rem;
+      border: 0.06rem solid #ddd;
+      border-radius: var(--border-radius);
+      text-align: center;
+      background-color: var(--light-bg-color);
+      box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+    }
+
+    .info-card h4 {
+      font-size: 1rem;
+      color: var(--accent-color);
+      margin-bottom: 0.3125rem;
+    }
+
+    /* we work with ID container need to add # */
+    #experience {
+      background-color: var(--light-bg-color);
+    }
+
+    .experience-container {
+      display: flex;
+      gap: 2.5rem;
+      /* Converted from 40px */
+      justify-content: center;
+    }
+
+    .experience-card {
+      flex: 1;
+      min-width: 18.75rem;
+      /* Converted from 300px */
+      padding: 1.875rem;
+      /* Converted from 30px */
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.05);
+      /* Converted from 0 4px 10px */
+      text-align: center;
+    }
+
+    .experience-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 1.5625rem;
+      /* Converted from 25px */
+      border-bottom: 0.125rem solid var(--accent-color);
+      /* Converted from 2px */
+      padding-bottom: 0.0625rem;
+      /* Converted from 10px */
+      display: inline-block;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      text-align: left;
+      margin-top: 0.9375rem;
+      /* Converted from 15px */
+    }
+
+    .skill-list li {
+      display: flex;
+      width: calc(50% - 0.625rem);
+      /* Converted from 10px, create 2 rows */
+      margin-bottom: 0.9375rem;
+      /* Converted from 15px */
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+    }
+
+    .skill-list li::before {
+      /* add bullet point and use custom color */
+      content: "•";
+      color: var(--accent-color);
+
+      font-size: 1.2rem;
+      /* Converted from 1.2em */
+      margin-right: 0.625rem;
+      /* Converted from 10px */
+    }
+
+    /* Project section */
+    .projects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.875rem;
+      /* Converted from 30px */
+      justify-content: center;
+    }
+
+    .project-card {
+      flex-basis: calc(33.333% - 1.25rem);
+      /* Converted from 20px */
+      min-width: 17.5rem;
+      /* Converted from 280px */
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: 0 0.25rem 0.9375rem rgba(184, 21, 21, 0.1);
+      /* Converted from 0 4px 15px */
+      overflow: hidden;
+      transition: transform var(--transition-speed);
+      padding: 0.25rem;
+    }
+
+    .project-card:hover {
+      transform: translateY(-0.3125rem);
+      /* Converted from -5px, move upward 5px */
+    }
+
+    .project-image {
+      width: 100%;
+      height: 12.5rem;
+      /* Converted from 200px */
+      background-color: var(--light-bg-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      /* Converted from 1.5em */
+      color: var(--secondary-color);
+      background-size: cover;
+      object-fit: cover;
+    }
+
+    .project-image1 {
+      background-image: url("./imgs/mobile-app.jpg");
+      width: 100%;
+      height: 10rem;
+      background-size: cover;
+      object-fit: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+
+    .project-image2 {
+      background-image: url("./imgs/data-tracking.jpg");
+      width: 100%;
+      height: 10rem;
+      background-size: cover;
+      object-fit: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+
+    .project-image3 {
+      background-image: url("./imgs/web-design.jpg");
+      width: 100%;
+      height: 10rem;
+      background-size: cover;
+      object-fit: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+
+    .project-details {
+      padding: 1.25rem;
+      /* Converted from 20px */
+    }
+
+    .project-details h3 {
+      font-size: 1.5rem;
+      /* Converted from 1.5em */
+      margin-bottom: 0.625rem;
+      /* Converted from 10px */
+      text-align: left;
+    }
+
+    .project-details p {
+      color: var(--secondary-color);
+      margin-bottom: 0.9375rem;
+      /* Converted from 15px */
+      font-size: 0.95rem;
+      /* Converted from 0.95em */
+    }
+
+    .project-links a {
+      display: inline-block;
+      margin-right: 0.9375rem;
+      /* Converted from 15px color:  */
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* .project-links a {
+      display: inline-block;
+      margin-right: 0.625rem;
+      background-color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: var(--border-radius);
+      padding: 0.125rem 0.5rem;
+      color: var(--white);
+    } */
+
+    #contact {
+      text-align: center;
+      background-color: var(--light-bg-color);
+    }
+
+    #contact p {
+      font-size: 1.2rem;
+      /* Converted from 1.2em */
+      margin-bottom: 1.875rem;
+      /* Converted from 30px */
+      color: var(--secondary-color);
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.75rem 1.5625rem;
+      /* Converted from 12px 25px */
+      margin: 0 0.9375rem;
+      /* Converted from 15px */
+      border: 0.125rem solid var(--primary-color);
+      /* Converted from 2px */
+      border-radius: var(--border-radius);
+      text-decoration: none;
+      color: var(--primary-color);
+      font-weight: 600;
+      transition: all var(--transition-speed);
+    }
+
+    .contact-links a:hover {
+      background-color: var(--primary-color);
+      color: var(--white)
+    }
+
+    .contact-links a span {
+      margin-right: 0.625rem;
+      font-size: 1.2rem;
+    }
+
+    /* 6. footer */
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      border-top: 0.025rem solid var(--light-bg-color);
+      background-color: var(--white);
+    }
+
+    footer div a {
+      text-decoration: none;
+      color: var(--secondary-color);
+      transition: color var(--transition-speed);
+      margin: 0 0.625rem;
+    }
+
+    footer div a:hover {
+      color: var(--accent-color);
+    }
+
+    footer p {
+      margin-top: 0.625rem;
+      font-size: 0.8rem;
+      color: var(--secondary-color);
+    }
+
+
+    /* Responsive Design (Media Queries) applies at 900px */
+    @media (max-width: 56.25rem) {
+
+
+      .about-grid {
+        flex-direction: column;
+        padding: 1rem;
+      }
+
+      .about-image {
+        margin: 0 auto
+      }
+
+      .info-card-container{
+        flex-direction: column;}
+
+    .experience-container {
+      flex-direction: column;
+    }
+
+    .skill-list li {
+      width: 100%;
+    }
+
+    .project-card{flex-basis: 100%;}
+
+    }
+
+/* Nedia Query (smaller screen: main navigation) */
+@media (max-width: 37.5rem){
+
+  nav{flex-wrap: wrap;}
+}
+
+nav a{font-size: large;}
+
+
+
+
+
+  </style>
+</head>
+
+<body>
+  <!-- ! Start of nav (Main Navigation) -->
+  <nav>
+    <a href="#landing">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <!-- ! End of nav (Main Navigation) -->
+
+  <!-- ! Start of Landing section -->
+  <section id="landing" class="section-padding">
+    <div class="landing-content">
+      <img class="profile-pic-large" src="https://placehold.co/200x200/black/white?text=MS"
+        alt="Profile Picture Placeholder" />
+      <p>Hello, I&apos;m</p>
+      <h1>Minasuti</h1>
+
+      <p>Jr Fullstack Developer | Mid-career Professional</p>
+      <div class="cta-group">
+        <a class="contact" href="#contact">Contact Me</a>
+        <a href="#">Download CV</a>
+      </div>
+    </div>
+  </section>
+  <!-- ! End of Landing section -->
+
+  <!-- ! Start of About Me section -->
+  <section id="about" class="section-padding">
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <!-- TODO image -->
+      <div class="about-image">
+        <img src="https://placehold.co/600x600/CCCCCC/6c757d?text=My+Portrait" alt="Placeholder image for portrait">
+      </div>
+
+
+      <div class="about-text">
+
+        <h3>"My Passion? Product Development through Clean Code..."</h3>
+
+        <p>
+          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Totam debitis rem nemo, animi quaerat sed saepe
+          nulla nesciunt facilis tempore. Optio molestias laborum suscipit doloribus tempora magnam, voluptatum eos et
+          debitis dolore pariatur necessitatibus nesciunt ea quas porro officiis sint fugit sapiente natus cumque
+          provident ut modi? Totam, tenetur nobis.
+        </p>
+
+        <div class="info-card-container">
+          <div class="info-card">
+            <h4>Years of Experience: 5+ years</h4>
+            <p>Quality Assurance</p>
+          </div>
+          <div class="info-card">
+            <h4>Education</h4>
+            <p>BSc. Mechanical Engineering</p>
+          </div>
+        </div>
+
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Laborum iure aperiam in aspernatur dolorem
+          exercitationem, atque optio veniam. Suscipit nobis voluptas sit corrupti ipsa impedit illo eius ratione
+          adipisci provident!
+
+        </p>
+      </div>
+
+    </div>
+  </section>
+  <!-- ! End of About Me section   -->
+
+  <!-- ! Start of Experience section -->
+  <section id="experience" class="section-padding">
+    <h2>Skills</h2>
+    <div class="experience-container">
+      <div class="experience-card">
+        <h3>Tech Stack</h3>
+        <ul class="skill-list">
+          <li>HTML5 & Semantic Markup</li>
+          <li>CSS3 (and Bootstrap)</li>
+          <li>JavaScript (ES6+)</li>
+          <li>React</li>
+          <li>Java</li>
+          <li>Springboot (Maven)</li>
+        </ul>
+      </div>
+      <div class="experience-card">
+        <h3>Tools & Concepts</h3>
+        <ul class="skill-list">
+          <li>Version Control (Git, Github)</li>
+          <li>Client-Server Artchitecture</li>
+          <li>API Development (Postman)</li>
+          <li>Unit Testing (Jest/jUnit)</li>
+          <li>Visual Studio Code</li>
+          <li>IntelliJ IDEA</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ! End of Experience section -->
+
+
+  <!-- STARTTTTTTTTTTTTTT -->
+
+  <!-- ! Start of Projects section -->
+  <section id="projects" class="section-padding">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <!-- Card 1 -->
+      <div class="project-card">
+      </div>
+
+      <!-- Card 2 -->
+      <div class="project-card">
+      </div>
+
+      <!-- Card 3 -->
+      <div class="project-card">
+      </div>
+
+
+
+      <div class="project-image project image1">
+        Find out...
+      </div>
+      <div class="project-details">
+      </div>
+    </div>
+
+
+    <h3>Project 1</h3>
+    <p>
+      Developed a dynamic, product cart application with authentication
+      and checkout features.
+    </p>
+    <div class="project-links">
+      <a href="#">View Demo</a>
+      <a href="#">GitHub Repo</a>
+    </div>
+    </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image project project-image2">
+
+        <!-- <img src="./imgs/data-tracking.jpg" alt="project 2"> -->
+        Project 2
+      </div>
+      <div class="project-details">
+      </div>
+    </div>
+
+
+    <h3>Project 2</h3>
+    <p>
+      Designed and styled a dashboard in React that captures user's
+      playlist through Spotify APIs.
+    </p>
+    <div class="project-links">
+      <a href="#">View Demo</a>
+      <a href="#">GitHub Repo</a>
+    </div>
+
+    </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image project-image3">
+        Project 3
+      </div>
+      <div class="project-details">
+        <h3>Project 3</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi et deserunt maxime, vitae eos placeat natus
+          molestiae unde delectus quo.
+        </p>
+        <div class="project-links">
+          <a href="#">View Demo</a>
+          <a href="#">GitHub Repo</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <!-- ! End of Projects section -->
+
+
+
+  <!-- END TTTTTTTTTTTTTT -->
+
+
+  <!-- ! Start of Contact section -->
+  <section id="contact" class="section-padding">
+    <h2>Contact Me</h2>
+    <p>Let&apos;s connect</p>
+    <!-- TODO link to email and to LinkenIn -->
+    <div>
+      <div class="contact-links">
+        <a href"A">
+          <span></span>Email
+        </a>
+        <a href"V">
+          <span></span>LinkedIn
+        </a>
+      </div>
+  </section>
+  <!-- Insert HTML syntax here -->
+  <!-- ! End of Contact section -->
+
+  <!-- ! Start of Footer -->
+  <footer>
+    <!-- <div class="footer-nav"> -->
+    <div>
+      <a href="#landing">About</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>
+      <!-- TO do Copyright Info -->
+      &copy; 2026 John Doe. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- ! End of Footer -->
+</body>
+
 </html>
